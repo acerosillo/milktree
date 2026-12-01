@@ -7,7 +7,7 @@ export function Logo({ className, light = false }: { className?: string; light?:
     <Link href="/" className={cn('flex flex-col items-center leading-none', className)}>
       <Crown className="h-5 w-5 text-accent mb-1" strokeWidth={1.25} />
       <span className={cn('font-display text-[11px] uppercase tracking-[0.35em] pl-[0.35em]', light ? 'text-primary-foreground/80' : 'text-foreground/70')}>
-        Madame
+        Madam
       </span>
       <span className={cn('font-display text-2xl md:text-[28px] uppercase tracking-[0.12em] pl-[0.12em]', light ? 'text-primary-foreground' : 'text-foreground')}>
         Esmeralda

@@ -1,6 +1,6 @@
 // Shared contact details and opening hours used across the site.
 export const SITE = {
-  name: 'Madame Esmeralda',
+  name: 'Madam Esmeralda',
   tagline: 'Dominatrix, companion and authentic BDSM power dynamics.',
   email: 'hello@madamesmeralda.com',
   phone: '+44 (0) 20 7946 0123',

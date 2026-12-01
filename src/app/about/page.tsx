@@ -16,14 +16,14 @@ export default function AboutPage() {
         <section className="py-24 container max-w-3xl">
           <div className="text-center mb-16">
             <p className="text-[11px] font-headline uppercase tracking-[0.3em] text-accent mb-3">About</p>
-            <h1 className="font-display text-4xl md:text-5xl mb-4">Madame Esmeralda</h1>
+            <h1 className="font-display text-4xl md:text-5xl mb-4">Madam Esmeralda</h1>
             <div className="w-14 h-px bg-accent mx-auto" />
           </div>
 
           <div className="relative aspect-video mb-16 overflow-hidden bg-muted">
             <Image
               src={aboutImg}
-              alt="Madame Esmeralda"
+              alt="Madam Esmeralda"
               fill
               className="object-cover"
             />

@@ -4,8 +4,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Madame Esmeralda | Natural Elegance',
-  description: 'Madame Esmeralda offers a curated collection of jewelry, accessories, and home decor with natural elegance and warmth.',
+  title: 'Madam Esmeralda | Natural Elegance',
+  description: 'Madam Esmeralda offers a curated collection of jewelry, accessories, and home decor with natural elegance and warmth.',
 };
 
 export default function RootLayout({

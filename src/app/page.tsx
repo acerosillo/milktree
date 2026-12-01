@@ -82,7 +82,7 @@ export default function HomePage() {
           ) : (
             <Image
               src={heroImg?.imageUrl || 'https://picsum.photos/1920/1080'}
-              alt="Madame Esmeralda boutique"
+              alt="Madam Esmeralda"
               fill
               priority
               className="object-cover"

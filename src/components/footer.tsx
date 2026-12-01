@@ -98,7 +98,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 pt-6 border-t border-primary-foreground/10 text-center text-[11px] text-primary-foreground/50">
-          © {new Date().getFullYear()} Madame Esmeralda London. All Rights Reserved.
+          © {new Date().getFullYear()} Madam Esmeralda London. All Rights Reserved.
         </div>
       </div>
     </footer>

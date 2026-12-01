@@ -147,7 +147,7 @@ export default function AdminDescriptionGenerator() {
                   )}
                 </div>
                 <div className="mt-4 pt-4 border-t flex justify-between items-center">
-                  <span className="text-[10px] font-headline uppercase tracking-widest text-muted-foreground">Powered by Madame Esmeralda AI</span>
+                  <span className="text-[10px] font-headline uppercase tracking-widest text-muted-foreground">Powered by Madam Esmeralda</span>
                   {result && (
                     <span className="text-[10px] font-body italic text-muted-foreground">{result.split(' ').length} words</span>
                   )}

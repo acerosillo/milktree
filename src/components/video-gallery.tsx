@@ -177,7 +177,7 @@ export function VideoGallery({ videos: initialVideos }: { videos?: VideoItem[] }
               Follow @{SITE.instagramHandle}
             </p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Exclusive videos, reels, teasers and updates direct from Madame Esmeralda
+              Exclusive videos, reels, teasers and updates direct from Madam Esmeralda
             </p>
           </div>
         </div>
