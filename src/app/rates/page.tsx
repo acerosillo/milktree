@@ -9,51 +9,292 @@ export default function RatesPage() {
   return (
     <>
       <Navbar />
+
       <main className="flex-1 py-24">
-        <div className="container max-w-3xl">
-          <div className="text-center mb-14">
-            <p className="text-[11px] font-headline uppercase tracking-[0.3em] text-accent mb-3">Rates</p>
-            <h1 className="font-display text-4xl md:text-5xl mb-4">Delivery Rates</h1>
-            <div className="w-14 h-px bg-accent mx-auto mb-5" />
-            <p className="text-muted-foreground">Every piece is carefully packed and sent with care, or ready to collect from the boutique.</p>
+        <div className="container max-w-4xl">
+
+          {/* Page Header */}
+          <div className="text-center mb-16">
+            <p className="text-[11px] font-headline uppercase tracking-[0.3em] text-accent mb-3">
+              Sessions
+            </p>
+            <h1 className="font-display text-4xl md:text-5xl mb-4">
+              My Kinks & Specialities
+            </h1>
+            <div className="w-14 h-px bg-accent mx-auto mb-6" />
+            <p className="max-w-2xl mx-auto text-sm md:text-base leading-relaxed text-muted-foreground">
+              Below is a comprehensive list of my kinks, fetishes and specialities.
+              I genuinely enjoy everything I offer, and every session is tailored
+              to your individual interests and desires.
+            </p>
+            <p className="text-sm text-muted-foreground mt-4">
+              Booking arrangements, prices and personal limits can be found below.
+            </p>
           </div>
 
-          <div className="border bg-card shadow-sm">
-            <div className="grid grid-cols-[1fr_auto_auto] gap-x-6 border-b px-6 py-3 text-[10px] font-headline uppercase tracking-[0.2em] text-muted-foreground">
-              <span>Service</span>
-              <span className="hidden sm:block">Delivery Time</span>
-              <span className="text-right">Rate</span>
-            </div>
-            <ul className="divide-y divide-border">
-              {DELIVERY_RATES.map((r) => (
-                <li key={r.name} className="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_auto] items-center gap-x-6 px-6 py-5">
-                  <span className="flex items-center gap-3">
-                    <Truck className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
-                    <span>
-                      <span className="block text-sm font-medium">{r.name}</span>
-                      <span className="block text-xs text-muted-foreground sm:hidden">{r.time}</span>
-                    </span>
-                  </span>
-                  <span className="hidden sm:block text-sm text-muted-foreground">{r.time}</span>
-                  <span className="text-right font-display text-2xl text-accent">{r.price}</span>
-                </li>
-              ))}
-            </ul>
+          {/* Equipment Link */}
+          <div className="flex justify-center mb-14">
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-none border-accent font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-7"
+            >
+              <a href="https://madamesmeralda.com/equipment-list/" target="_blank" rel="noopener noreferrer">
+                View Full Equipment List
+              </a>
+            </Button>
           </div>
 
-          <div className="mt-12 text-center">
-            <p className="text-sm text-muted-foreground mb-6">Questions about delivery or a piece in the gallery? We're happy to help.</p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button asChild className="rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-7">
-                <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle /> Chat on WhatsApp</a>
-              </Button>
-              <Button asChild variant="outline" className="rounded-none border-accent font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-7">
-                <Link href="/contact">Contact Us</Link>
+          {/* Interests */}
+          <section className="mb-20">
+            <div className="text-center mb-8">
+              <p className="text-[10px] font-headline uppercase tracking-[0.25em] text-accent mb-2">
+                Explore My Interests
+              </p>
+              <h2 className="font-display text-3xl mb-3">
+                Kinks & Fetishes
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                A selection of the experiences and specialities I offer.
+              </p>
+            </div>
+
+            {(() => {
+              const interests = [
+                "Age Play",
+                "Anal Play",
+                "Armpits",
+                "Ball Busting",
+                "Bastinado",
+                "Bondage",
+                "Boots, High Heels & Thigh Highs",
+                "CBT",
+                "CEI",
+                "CFNM",
+                "Chastity & Key Holding",
+                "CNC",
+                "Corporal Punishment",
+                "Denial",
+                "Dildo Sucking",
+                "Domestic Slavery",
+                "Electrics",
+                "Feminisation",
+                "Fetishes",
+                "Filming",
+                "Financial Domination",
+                "Fisting & Footing",
+                "Foot Fetish",
+                "Forced Bi",
+                "Gimp",
+                "Hand Relief",
+                "Human Furniture",
+                "Humiliation",
+                "Impact Play",
+                "Imprisonment",
+                "Intox",
+                "JOI",
+                "Kidnap",
+                "Lingerie, Latex & Leather",
+                "Medical Fetish",
+                "Mummification",
+                "Nipple Play / NT",
+                "Objectification",
+                "Orgasm Control",
+                "Pegging",
+                "Pet Play",
+                "Roleplay",
+                "Rough Body Play",
+                "Sensory Deprivation",
+                "Sensory Play",
+                "Servitude",
+                "Sissification",
+                "Slapping",
+                "Slave & Master",
+                "Smothering",
+                "Spanking",
+                "SPH",
+                "Spit",
+                "Stress Positions",
+                "Suspension",
+                "Sweat",
+                "Tickling",
+                "Tie & Tease",
+                "Trampling",
+                "Sounding",
+                "Wanking Machine",
+                "Watersports",
+              ];
+
+              return (
+                <div className="border border-border bg-card shadow-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
+                    {interests.map((interest, index) => (
+                      <div
+                        key={interest}
+                        className={`flex items-center gap-3 px-5 py-4 text-sm ${index % 3 !== 0 ? "" : ""
+                          }`}
+                      >
+                        <span className="h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        <span>{interest}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
+            <div className="text-center mt-8">
+              <a
+                href="https://madamesmeralda.com/equipment-list/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-headline uppercase tracking-[0.18em] text-accent hover:underline underline-offset-4"
+              >
+                View My Full Equipment List →
+              </a>
+            </div>
+          </section>
+
+          {/* Pricing */}
+          <section className="border-y border-border py-14 mb-14">
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-[10px] font-headline uppercase tracking-[0.25em] text-accent mb-3">
+                Private Appointments
+              </p>
+              <h2 className="font-display text-3xl mb-5">
+                Sessions & Pricing
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground mb-7">
+                Sessions at my private dungeon start from
+                <span className="text-foreground font-semibold"> £400 per hour</span>,
+                with preferential rates available for longer bookings.
+              </p>
+              <Button
+                asChild
+                className="rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-7"
+              >
+                <a href="https://madamesmeralda.com/price-list/" target="_blank" rel="noopener noreferrer">
+                  View Full Price List
+                </a>
               </Button>
             </div>
-          </div>
+          </section>
+
+          {/* Content */}
+          <section className="text-center mb-16">
+            <p className="text-[10px] font-headline uppercase tracking-[0.25em] text-accent mb-3">
+              Exclusive Content
+            </p>
+            <h2 className="font-display text-3xl mb-4">
+              My OnlyFans
+            </h2>
+            <p className="max-w-xl mx-auto text-sm leading-relaxed text-muted-foreground mb-6">
+              Explore my exclusive content, videos and more through my OnlyFans page.
+            </p>
+            <a
+              href="https://onlyfans.com/madam_esmeralda/c5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-headline uppercase tracking-[0.18em] text-accent hover:underline underline-offset-4"
+            >
+              Visit My OnlyFans →
+            </a>
+          </section>
+
+          {/* Limits */}
+          <section className="border border-border bg-card p-7 md:p-10 mb-16">
+            <div className="text-center mb-6">
+              <p className="text-[10px] font-headline uppercase tracking-[0.25em] text-accent mb-3">
+                Important Information
+              </p>
+              <h2 className="font-display text-3xl">
+                Personal Limits
+              </h2>
+            </div>
+            <p className="text-sm leading-relaxed text-muted-foreground text-center max-w-2xl mx-auto">
+              I only offer activities that I genuinely enjoy. My boundaries are
+              important, and I am always clear about what is and isn't available.
+            </p>
+            <div className="mt-6 pt-6 border-t border-border">
+              <p className="text-sm font-medium text-center mb-3">
+                My hard limits include:
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground text-center max-w-xl mx-auto">
+                Any physical contact with my body other than my feet. This also
+                excludes intimate worship, oral activities, vanilla sex, wrestling
+                and smoking.
+              </p>
+            </div>
+            <p className="text-xs text-muted-foreground text-center mt-5">
+              Please respect these boundaries when making an enquiry.
+            </p>
+          </section>
+
+          {/* Booking Arrangements */}
+          <section className="mb-12">
+            <div className="text-center mb-10">
+              <p className="text-[10px] font-headline uppercase tracking-[0.25em] text-accent mb-3">
+                Make An Appointment
+              </p>
+              <h2 className="font-display text-3xl mb-4">
+                Booking Arrangements
+              </h2>
+              <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
+                All booking enquiries should be made via WhatsApp. Please include
+                your application and preferred availability so we can discuss
+                your requirements and arrange a suitable appointment.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-5 mb-10">
+              <div className="border border-border p-6">
+                <h3 className="font-display text-xl mb-3">
+                  In-Person Bookings
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  A 50% bank transfer deposit is required to secure your appointment.
+                  The remaining balance is payable when we meet.
+                </p>
+              </div>
+
+              <div className="border border-border p-6">
+                <h3 className="font-display text-xl mb-3">
+                  Online Bookings
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Full payment is required in advance for all online bookings.
+                </p>
+              </div>
+            </div>
+
+            <div className="text-center border-t border-border pt-8">
+              <h3 className="font-display text-xl mb-3">
+                Private Dungeon Appointments
+              </h3>
+              <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed mb-8">
+                For sessions at my private dungeon, the full address and detailed
+                photographic directions will be provided on the day of your appointment.
+              </p>
+
+              <Button
+                asChild
+                className="rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-8"
+              >
+                <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Enquire on WhatsApp
+                </a>
+              </Button>
+
+              <p className="text-xs text-muted-foreground mt-5">
+                I look forward to hearing from you.
+              </p>
+            </div>
+          </section>
+
         </div>
       </main>
+
       <Footer />
     </>
   );

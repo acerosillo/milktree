@@ -14,8 +14,8 @@ export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/#videos', label: 'Videos' },
-  { href: '/#services', label: 'Services' },
-  { href: '/rates', label: 'Rates' },
+  // { href: '/#services', label: 'Services' },
+  { href: '/rates', label: 'Sessions' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];

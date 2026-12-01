@@ -9,7 +9,7 @@ export const SITE = {
   whatsappUrl: 'https://wa.me/442079460123',
   instagramUrl: 'https://www.instagram.com/madam_esmeralda2',
   instagramHandle: 'madam_esmeralda2',
-  address: ['34 Barking Rd, London E16 1EQ', 'Canning Town, London'],
+  address: ['34 Barking Rd, London E16 1EQ', 'Hackney Downs, London'],
   heroVideo: 'https://video.wixstatic.com/video/53937d_200fea536e0a463b9e795bf592722371/1080p/mp4/file.mp4',
 };
 

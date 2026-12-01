@@ -142,13 +142,13 @@ export default function HomePage() {
         </section>
 
         {/* Featured Videos */}
-        <section id="videos" className="scroll-mt-36 container pt-12">
+        <section id="videos" className="scroll-mt-36 container pt-12 py-14">
           <SectionHeading title="Featured Videos" href={SITE.instagramUrl} linkLabel="More on Instagram" />
           <VideoGallery videos={FEATURED_VIDEOS} />
         </section>
 
         {/* Services / About / Visit */}
-        <section id="services" className="scroll-mt-36 container pt-12 py-14">
+        {/* <section id="services" className="scroll-mt-36 container pt-12 py-14">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr_0.85fr] gap-6">
             <div className="border bg-card p-6 shadow-sm">
               <SectionHeading title="Our Services" />
@@ -193,7 +193,7 @@ export default function HomePage() {
               <StoreHours />
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Testimonials */}
         {/* <section className="container py-14">

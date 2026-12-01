@@ -24,14 +24,12 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24">
             <div className="space-y-12">
               <div className="space-y-6">
-                <h3 className="font-headline text-sm uppercase tracking-widest border-b pb-2">Our Shop</h3>
+                <h3 className="font-headline text-sm uppercase tracking-widest border-b pb-2">My Boudoir</h3>
                 <div className="space-y-4 font-body italic text-foreground/80">
                   <div className="flex items-start gap-4">
                     <MapPin className="h-5 w-5 text-accent shrink-0" />
                     <div>
-                      <p>34 Barking Rd, London E16 1EQ</p>
-                      <p>Canning Town, London</p>
-                      <p>Opening Hours</p>
+                      <p>Hackney Downs, London</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -40,7 +38,7 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center gap-4">
                     <Phone className="h-5 w-5 text-accent shrink-0" />
-                    <p>+44 (0) 20 7946 0123</p>
+                    <p>+447961860582</p>
                   </div>
                 </div>
               </div>
