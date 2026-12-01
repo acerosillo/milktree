@@ -8,7 +8,7 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { CATEGORIES, PRODUCTS, type Product } from '@/lib/products';
+import { ALBUMS, GALLERY_CATEGORIES, GALLERY_IMAGES, type GalleryImage } from '@/lib/images';
 import { SITE } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
@@ -16,24 +16,24 @@ function GalleryContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category') || 'all';
   const [activeCategory, setActiveCategory] = useState(categoryParam);
-  const [selected, setSelected] = useState<Product | null>(null);
+  const [selected, setSelected] = useState<GalleryImage | null>(null);
 
   // Follow ?category= changes from links elsewhere on the site (e.g. the footer).
   useEffect(() => setActiveCategory(categoryParam), [categoryParam]);
 
   const filtered = useMemo(() => {
-    if (activeCategory === 'all') return PRODUCTS;
-    return PRODUCTS.filter(p => p.category === activeCategory);
+    if (activeCategory === 'all') return GALLERY_IMAGES;
+    return GALLERY_IMAGES.filter(img => img.album === activeCategory);
   }, [activeCategory]);
 
   return (
     <div className="container py-16">
       <header className="mb-14 text-center">
-        <p className="text-[11px] font-headline uppercase tracking-[0.3em] text-accent mb-3">The Collection</p>
+        <p className="text-[11px] font-headline uppercase tracking-[0.3em] text-accent mb-3">Photos</p>
         <h1 className="font-display text-4xl md:text-5xl mb-4">Gallery</h1>
         <div className="h-px w-14 bg-accent mx-auto" />
         <div className="flex flex-wrap justify-center gap-6 mt-10">
-          {CATEGORIES.map((cat) => (
+          {GALLERY_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
@@ -51,46 +51,36 @@ function GalleryContent() {
       </header>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {filtered.map((piece) => (
+        {filtered.map((img) => (
           <button
-            key={piece.id}
-            onClick={() => setSelected(piece)}
+            key={img.id}
+            onClick={() => setSelected(img)}
             className="group relative aspect-[4/5] overflow-hidden bg-muted text-left"
           >
             <Image
-              src={piece.images[0]}
-              alt={piece.name}
+              src={img.src}
+              alt={img.alt}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12 text-white opacity-0 transition-opacity group-hover:opacity-100">
-              <p className="font-display text-lg leading-tight">{piece.name}</p>
-            </div>
           </button>
         ))}
       </div>
 
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden rounded-none p-0">
+        <DialogContent className="max-w-3xl gap-0 overflow-hidden rounded-none p-0">
           {selected && (
-            <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr]">
-              <div className="relative aspect-[4/5] bg-muted">
-                <Image src={selected.images[0]} alt={selected.name} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <div className="flex flex-col">
+              <div className="relative h-[75vh] bg-black">
+                <Image src={selected.src} alt={selected.alt} fill sizes="(min-width: 768px) 768px, 100vw" className="object-contain" />
               </div>
-              <div className="flex flex-col p-8">
-                <p className="text-[11px] font-headline uppercase tracking-[0.25em] text-accent mb-3">
-                  {CATEGORIES.find(c => c.id === selected.category)?.label}
-                </p>
-                <DialogTitle className="font-display text-3xl font-normal mb-4">{selected.name}</DialogTitle>
-                <div className="h-px w-14 bg-accent mb-6" />
-                <DialogDescription className="text-sm leading-relaxed text-foreground/80 mb-6">
-                  {selected.description}
-                </DialogDescription>
-                <ul className="list-disc list-inside text-xs text-muted-foreground space-y-1 mb-8">
-                  {selected.attributes.map((a) => <li key={a}>{a}</li>)}
-                </ul>
-                <Button asChild className="mt-auto rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.18em] text-[11px] h-12">
+              <div className="flex flex-wrap items-center justify-between gap-4 p-5">
+                <div>
+                  <DialogTitle className="font-display text-xl font-normal">{ALBUMS[selected.album].label}</DialogTitle>
+                  <DialogDescription className="sr-only">{selected.alt}</DialogDescription>
+                </div>
+                <Button asChild className="rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.18em] text-[11px] h-11 px-6">
                   <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle /> Enquire on WhatsApp</a>
                 </Button>
               </div>

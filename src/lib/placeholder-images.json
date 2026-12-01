@@ -5,18 +5,6 @@
       "description": "Elegant boutique interior with natural light",
       "imageUrl": "https://acerosillo.com/video/cropped_editorial_motion_loop.mp4",
       "imageHint": "boutique interior"
-    },
-    {
-      "id": "about-image",
-      "description": "Hands wearing gold rings and a chain bracelet",
-      "imageUrl": "https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=1200&q=80",
-      "imageHint": "gold jewellery"
-    },
-    {
-      "id": "cta-image",
-      "description": "Gold and silver pendants hanging on chains",
-      "imageUrl": "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=1400&q=80",
-      "imageHint": "pendant necklaces"
     }
   ]
 }

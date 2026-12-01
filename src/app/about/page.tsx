@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { PHOTOSHOOT_IMAGES, pickImage } from '@/lib/images';
 
 export default function AboutPage() {
-  const aboutImg = PlaceHolderImages.find(i => i.id === 'about-image')?.imageUrl || '';
+  const aboutImg = pickImage(PHOTOSHOOT_IMAGES, 0);
 
   return (
     <>
@@ -20,12 +20,13 @@ export default function AboutPage() {
             <div className="w-14 h-px bg-accent mx-auto" />
           </div>
 
-          <div className="relative aspect-video mb-16 overflow-hidden bg-muted">
+          <div className="relative aspect-[4/5] w-full max-w-md mx-auto mb-16 overflow-hidden bg-muted">
             <Image
               src={aboutImg}
               alt="Madam Esmeralda"
               fill
-              className="object-cover"
+              sizes="(min-width: 768px) 448px, 100vw"
+              className="object-cover object-top"
             />
           </div>
 

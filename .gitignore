@@ -1,29 +1,10 @@
 # Node.js dependencies
 node_modules/
 
-# Environment & local config files (keep .env.example)
-.env
-.env.*
-!.env.example
-
-# Local token / credential stores
-.data/
-secrets/
-
-# Sensitive keys, certificates & service account credentials
-*.pem
-*.key
-*.p12
-*.pfx
-*.crt
-*.secret
-credentials*.json
-*serviceAccount*.json
-*service-account*.json
-*firebase-adminsdk*.json
-
-# OS files
-.DS_Store
+# Next.js build output
+.next/
+out/
+*.tsbuildinfo
 
 # Environment & local config files (keep .env.example)
 .env

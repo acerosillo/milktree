@@ -30,7 +30,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { getProduct } from '@/lib/products';
+import { GALLERY_IMAGES, PERSONAL_IMAGES, PHOTOSHOOT_IMAGES, pickImage } from '@/lib/images';
 import { DELIVERY_RATES, FEATURED_VIDEOS, SITE } from '@/lib/site';
 
 const HERO_BADGES = [
@@ -39,7 +39,6 @@ const HERO_BADGES = [
   { icon: Leaf, label: 'Sustainably Sourced' },
 ];
 
-const FEATURED_IDS = ['1', '2', '9', '5', '13', '14'];
 
 const SERVICES = [
   { icon: Sparkles, label: 'Personal Styling' },
@@ -60,9 +59,9 @@ const TESTIMONIALS = [
 
 export default function HomePage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
-  const ratesImg = PlaceHolderImages.find(img => img.id === 'about-image')?.imageUrl ?? '';
-  const ctaImg = PlaceHolderImages.find(img => img.id === 'cta-image')?.imageUrl ?? '';
-  const featured = FEATURED_IDS.map(id => getProduct(id)!);
+  const ratesImg = pickImage(PERSONAL_IMAGES, 0);
+  const ctaImg = pickImage(PHOTOSHOOT_IMAGES, 1);
+  const featured = GALLERY_IMAGES.slice(0, 6);
 
   return (
     <>
@@ -112,7 +111,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <ul className="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 z-10 flex-col gap-8 border-l border-white/15 pl-8 text-white">
+          {/* <ul className="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 z-10 flex-col gap-8 border-l border-white/15 pl-8 text-white">
             {HERO_BADGES.map(({ icon: Icon, label }) => (
               <li key={label} className="flex flex-col items-center gap-3 text-center">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/50">
@@ -121,25 +120,22 @@ export default function HomePage() {
                 <span className="text-[10px] font-headline uppercase tracking-[0.15em]">{label}</span>
               </li>
             ))}
-          </ul>
+          </ul> */}
         </section>
 
         {/* Featured Gallery */}
         <section id="gallery" className="scroll-mt-36 container pt-14">
           <SectionHeading title="Featured Gallery" href="/gallery" linkLabel="View all photos" />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
-            {featured.map((p) => (
-              <Link key={p.id} href="/gallery" className="group relative aspect-[4/5] overflow-hidden bg-muted">
+            {featured.map((img) => (
+              <Link key={img.id} href={`/gallery?category=${img.album}`} className="group relative aspect-[4/5] overflow-hidden bg-muted">
                 <Image
-                  src={p.images[0]}
-                  alt={p.name}
+                  src={img.src}
+                  alt={img.alt}
                   fill
                   sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10 text-white opacity-0 transition-opacity group-hover:opacity-100">
-                  <p className="font-display text-base leading-tight">{p.name}</p>
-                </div>
               </Link>
             ))}
           </div>
@@ -152,7 +148,7 @@ export default function HomePage() {
         </section>
 
         {/* Services / About / Visit */}
-        <section id="services" className="scroll-mt-36 container pt-12">
+        <section id="services" className="scroll-mt-36 container pt-12 py-14">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr_0.85fr] gap-6">
             <div className="border bg-card p-6 shadow-sm">
               <SectionHeading title="Our Services" />
@@ -188,7 +184,7 @@ export default function HomePage() {
                 </Button>
               </div>
               <div className="relative aspect-[4/5] sm:aspect-auto min-h-[240px] overflow-hidden bg-muted">
-                <Image src={ratesImg} alt="Gold rings and a chain bracelet" fill sizes="(min-width: 1024px) 20vw, 100vw" className="object-cover" />
+                <Image src={ratesImg} alt="Madam Esmeralda" fill sizes="(min-width: 1024px) 20vw, 100vw" className="object-cover" />
               </div>
             </div>
 
@@ -200,7 +196,7 @@ export default function HomePage() {
         </section>
 
         {/* Testimonials */}
-        <section className="container py-14">
+        {/* <section className="container py-14">
           <h2 className="flex items-center justify-center gap-4 font-headline text-sm md:text-[15px] font-medium uppercase tracking-[0.16em] mb-8">
             What Our Customers Say
             <span className="h-px w-10 bg-accent" />
@@ -227,13 +223,13 @@ export default function HomePage() {
             <CarouselPrevious className="left-0 border-accent/60 text-accent hover:bg-accent hover:text-accent-foreground" />
             <CarouselNext className="right-0 border-accent/60 text-accent hover:bg-accent hover:text-accent-foreground" />
           </Carousel>
-        </section>
+        </section> */}
 
         {/* Call to action */}
         <section className="relative bg-primary text-primary-foreground overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2">
             <div className="relative h-56 md:h-auto md:min-h-[260px]">
-              <Image src={ctaImg} alt="Gold and silver pendants" fill sizes="50vw" className="object-cover" />
+              <Image src={ctaImg} alt="Madam Esmeralda" fill sizes="50vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/30 to-primary" />
             </div>
             <div className="flex flex-col items-center justify-center text-center px-6 py-12">

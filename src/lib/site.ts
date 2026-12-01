@@ -1,3 +1,5 @@
+import { PERSONAL_IMAGES, PHOTOSHOOT_IMAGES, pickImage } from './images';
+
 // Shared contact details and opening hours used across the site.
 export const SITE = {
   name: 'Madam Esmeralda',
@@ -45,21 +47,21 @@ export const FEATURED_VIDEOS: VideoItem[] = [
     id: 'reel-1',
     title: 'Boudoir & Power Dynamics',
     src: SITE.heroVideo,
-    poster: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=900&q=80',
+    poster: pickImage(PHOTOSHOOT_IMAGES, 0),
     instagramUrl: 'https://www.instagram.com/reel/DVI_g2CCEvs/',
   },
   {
     id: 'reel-2',
     title: 'Dominance & Psychological Play',
     src: SITE.heroVideo,
-    poster: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&q=80',
+    poster: pickImage(PERSONAL_IMAGES, 0),
     instagramUrl: 'https://www.instagram.com/madam_esmeralda2',
   },
   {
     id: 'reel-3',
     title: 'Curated Encounters & London Sessions',
     src: SITE.heroVideo,
-    poster: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=80',
+    poster: pickImage(PHOTOSHOOT_IMAGES, 1),
     instagramUrl: 'https://www.instagram.com/madam_esmeralda2',
   },
 ];
