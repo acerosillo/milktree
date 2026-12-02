@@ -1,9 +1,149 @@
 import Link from 'next/link';
-import { MessageCircle, Truck } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { Button } from '@/components/ui/button';
-import { DELIVERY_RATES, SITE } from '@/lib/site';
+
+import { MessageCircle, ChevronDown } from 'lucide-react';
+import { SITE } from '@/lib/site';
+
+
+const INTEREST_CATEGORIES = [
+  {
+    name: "Bondage & Restraint",
+    interests: [
+      "Bondage",
+      "Chastity & Key Holding",
+      "Gimp",
+      "Human Furniture",
+      "Imprisonment",
+      "Kidnap",
+      "Mummification",
+      "Stress Positions",
+      "Suspension",
+      "Tie & Tease",
+    ],
+  },
+  {
+    name: "Discipline & Impact",
+    interests: [
+      "Ball Busting",
+      "Bastinado",
+      "CBT",
+      "Corporal Punishment",
+      "Impact Play",
+      "Slapping",
+      "Spanking",
+      "Trampling",
+    ],
+  },
+  {
+    name: "Power & Control",
+    interests: [
+      "Denial",
+      "Domestic Slavery",
+      "Financial Domination",
+      "Humiliation",
+      "Objectification",
+      "Orgasm Control",
+      "Servitude",
+      "Slave & Master",
+      "SPH",
+    ],
+  },
+  {
+    name: "Fetishes & Sensory",
+    interests: [
+      "Armpits",
+      "Boots, High Heels & Thigh Highs",
+      "Electrics",
+      "Foot Fetish",
+      "Lingerie, Latex & Leather",
+      "Medical Fetish",
+      "Nipple Play / NT",
+      "Sensory Deprivation",
+      "Sensory Play",
+      "Smothering",
+      "Spit",
+      "Sweat",
+      "Tickling",
+      "Watersports",
+    ],
+  },
+  {
+    name: "Roleplay & Fantasy",
+    interests: [
+      "Age Play",
+      "CFNM",
+      "CNC",
+      "Feminisation",
+      "Forced Bi",
+      "Intox",
+      "Pet Play",
+      "Roleplay",
+      "Sissification",
+    ],
+  },
+  {
+    name: "Additional Interests",
+    interests: [
+      "Anal Play",
+      "CEI",
+      "Dildo Sucking",
+      "Fetishes",
+      "Filming",
+      "Fisting/Footing",
+      "Hand Relief",
+      "JOI",
+      "Pegging",
+      "Rough Body Play",
+      "Sounding",
+      "Wanking Machine",
+    ],
+  },
+];
+
+function InterestsAccordion() {
+  return (
+    <div className="border-t border-border">
+      {INTEREST_CATEGORIES.map((category, index) => (
+        <details
+          key={category.name}
+          className="group border-b border-border"
+        >
+          <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <div>
+              <h3 className="font-display text-lg transition-colors group-hover:text-accent">
+                {category.name}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-1">
+                {category.interests.length} interests
+              </p>
+            </div>
+
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-accent transition-transform duration-300 group-open:rotate-180"
+              strokeWidth={1.5}
+            />
+          </summary>
+
+          <div className="pb-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+            {category.interests.map((interest) => (
+              <div
+                key={interest}
+                className="flex items-center gap-3 text-sm text-muted-foreground"
+              >
+                <span className="h-1 w-1 rounded-full bg-accent shrink-0" />
+                <span>{interest}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+
 
 export default function RatesPage() {
   return (
@@ -46,7 +186,7 @@ export default function RatesPage() {
           </div>
 
           {/* Interests */}
-          <section className="mb-20">
+          {/* <section className="mb-20">
             <div className="text-center mb-8">
               <p className="text-[10px] font-headline uppercase tracking-[0.25em] text-accent mb-2">
                 Explore My Interests
@@ -153,7 +293,9 @@ export default function RatesPage() {
                 View My Full Equipment List →
               </a>
             </div>
-          </section>
+          </section> */}
+
+          <InterestsAccordion />
 
           {/* Pricing */}
           <section className="border-y border-border py-14 mb-14">
