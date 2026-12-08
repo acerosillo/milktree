@@ -6,6 +6,7 @@ export const SITE = {
   tagline: 'Dominatrix, companion and authentic BDSM power dynamics.',
   email: 'hello@madamesmeralda.com',
   phone: '+44 (0) 20 7946 0123',
+  onlyFansUrl: 'https://onlyfans.com/madamesmeralda2',
   whatsappUrl: 'https://wa.me/442079460123',
   instagramUrl: 'https://www.instagram.com/madam_esmeralda2',
   instagramHandle: 'madam_esmeralda2',

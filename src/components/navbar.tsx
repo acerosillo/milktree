@@ -29,12 +29,10 @@ export function Navbar() {
       <div className="w-full bg-primary text-primary-foreground/90 text-[10px] font-headline uppercase tracking-[0.18em]">
         <div className="container h-9 flex items-center justify-center md:justify-between">
           <div className="hidden md:block w-40" />
-          <div className="flex items-center gap-6 md:gap-10">
-            <span className="flex items-center gap-2"><Gem className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} /> Hand-Selected Pieces</span>
-            <span className="hidden sm:flex items-center gap-2"><Heart className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} /> Independent Makers</span>
-            <span className="flex items-center gap-2"><Leaf className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} /> Sustainably Sourced</span>
-          </div>
-          <div className="hidden md:flex items-center justify-end gap-6 w-40 normal-case tracking-normal text-[11px]">
+          <div className="hidden md:flex items-center justify-end gap-6 md:gap-10 normal-case tracking-normal text-[11px]">
+            <a href={SITE.onlyFansUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-accent transition-colors">
+              <MessageCircle className="h-3.5 w-3.5" /> Only Fans
+            </a>
             <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-accent transition-colors">
               <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
             </a>

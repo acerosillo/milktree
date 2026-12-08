@@ -65,6 +65,11 @@ export function Footer() {
             <h4 className="font-headline uppercase tracking-[0.2em] text-[11px] mb-5">Contact</h4>
             <ul className="flex flex-col gap-3 text-xs text-primary-foreground/70">
               <li>
+                <a href={SITE.onlyFansUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent transition-colors">
+                  <MessageCircle className="h-4 w-4 text-accent" /> Only Fans
+                </a>
+              </li>
+              <li>
                 <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent transition-colors">
                   <MessageCircle className="h-4 w-4 text-accent" /> WhatsApp
                 </a>
