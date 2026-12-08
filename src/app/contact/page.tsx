@@ -40,10 +40,33 @@ export default function ContactPage() {
                     <Phone className="h-5 w-5 text-accent shrink-0" />
                     <p>+447961860582</p>
                   </div>
+
+                  <div className="flex items-center gap-4">
+                    <p>Nearest Train Station: Rectory Road Overground Station
+                      (direct from Liverpool Street Station)</p>
+                  </div>
+
                 </div>
               </div>
 
+
               <div className="space-y-6">
+                <h3 className="font-headline text-sm uppercase tracking-widest border-b pb-2">My Wislist</h3>
+                <div className="space-y-4 font-body italic text-foreground/80">
+
+                  <div className="items-center gap-4">
+                    <p>I must say, building my dungeon and growing my equipment list is very stimulating. <br /><br /></p>
+
+                    <p>Gifting me is a wise way to get in to my head and you will reap the rewards – if you spoil me, I spoil you. <br /><br /></p>
+
+                    <p>Have a gander of my throne <a href="https://throne.com/madamesmeralda" target='_blank' rel="noopener noreferrer">wishlist</a>, you can choose something to customise our pleasure.<br /><br /></p>
+                  </div>
+
+                </div>
+              </div>
+
+
+              {/* <div className="space-y-6">
                 <h3 className="font-headline text-sm uppercase tracking-widest border-b pb-2">Opening Hours</h3>
                 <div className="font-body italic text-sm space-y-2 opacity-80">
                   <div className="flex justify-between">
@@ -55,7 +78,7 @@ export default function ContactPage() {
                     <span>8:00AM - 7:00PM</span>
                   </div>
                 </div>
-              </div>
+              </div> */}
             </div>
 
             <div className="bg-card/50 p-8 rounded-sm">

@@ -234,7 +234,7 @@ export default function HomePage() {
             </div>
             <div className="flex flex-col items-center justify-center text-center px-6 py-12">
               <h2 className="font-display text-3xl md:text-4xl mb-2">Looking for something unforgettable?</h2>
-              <p className="text-sm text-primary-foreground/70 mb-8">Let us help you find the perfect piece.</p>
+              <p className="text-sm text-primary-foreground/70 mb-8">Let me help you find the perfect experience.</p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Button asChild className="rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-7">
                   <Link href="/contact#book"><CalendarDays /> Book Appointment</Link>

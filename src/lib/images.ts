@@ -6,6 +6,7 @@ export const IMAGE_BASE_URL = 'https://acerosillo.com/madam';
 export const ALBUMS = {
   personal: { label: 'Personal', count: 2 },
   photoshoot: { label: 'Photoshoot', count: 2 },
+  dungeon: { label: 'Dungeon', count: 16 },
 } as const;
 
 export type Album = keyof typeof ALBUMS;
@@ -17,7 +18,7 @@ export type GalleryImage = {
   alt: string;
 };
 
-export const hostedImage = (album: Album, n: number) => `${IMAGE_BASE_URL}/${album}/me${n}.jpg`;
+export const hostedImage = (album: Album, n: number) => `${IMAGE_BASE_URL}/${album}/${n}.jpg`;
 
 const albumImages = (album: Album): GalleryImage[] =>
   Array.from({ length: ALBUMS[album].count }, (_, i) => ({
@@ -29,7 +30,8 @@ const albumImages = (album: Album): GalleryImage[] =>
 
 export const PERSONAL_IMAGES = albumImages('personal');
 export const PHOTOSHOOT_IMAGES = albumImages('photoshoot');
-export const GALLERY_IMAGES: GalleryImage[] = [...PHOTOSHOOT_IMAGES, ...PERSONAL_IMAGES];
+export const DUNGEON_IMAGES = albumImages('dungeon');
+export const GALLERY_IMAGES: GalleryImage[] = [...PHOTOSHOOT_IMAGES, ...PERSONAL_IMAGES, ...DUNGEON_IMAGES];
 
 export const GALLERY_CATEGORIES: { id: Album | 'all'; label: string }[] = [
   { id: 'all', label: 'All Photos' },

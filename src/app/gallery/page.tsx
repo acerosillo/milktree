@@ -50,23 +50,29 @@ function GalleryContent() {
         </div>
       </header>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {filtered.map((img) => (
-          <button
-            key={img.id}
-            onClick={() => setSelected(img)}
-            className="group relative aspect-[4/5] overflow-hidden bg-muted text-left"
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              fill
-              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </button>
-        ))}
-      </div>
+      {filtered.length === 0 ? (
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          No photos in this album yet.
+        </p>
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {filtered.map((img) => (
+            <button
+              key={img.id}
+              onClick={() => setSelected(img)}
+              className="group relative aspect-[4/5] overflow-hidden bg-muted text-left"
+            >
+              <Image
+                src={img.src}
+                alt={img.alt}
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </button>
+          ))}
+        </div>
+      )}
 
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent className="max-w-3xl gap-0 overflow-hidden rounded-none p-0">

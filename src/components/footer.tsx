@@ -13,9 +13,9 @@ const QUICK_LINKS = [
 ];
 
 const EXPLORE_LINKS = [
-  { href: '/gallery?category=jewellery', label: 'Jewellery' },
-  { href: '/gallery?category=accessories', label: 'Accessories' },
-  { href: '/gallery?category=home', label: 'Home Decor' },
+  { href: '/gallery?category=personal', label: 'Personal' },
+  { href: '/gallery?category=photoshoot', label: 'Photoshoot' },
+  { href: '/gallery?category=dungeon', label: 'Dungeon' },
   { href: '/about', label: 'About' },
   { href: '/contact#book', label: 'Book an Appointment' },
 ];
@@ -31,6 +31,9 @@ export function Footer() {
               {SITE.tagline}
             </p>
             <div className="flex gap-3">
+              <a href={SITE.onlyFansUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="h-8 w-8 rounded-full border border-accent/50 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
+                <MessageCircle className="h-3.5 w-3.5" />
+              </a>
               <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="h-8 w-8 rounded-full border border-accent/50 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
                 <MessageCircle className="h-3.5 w-3.5" />
               </a>
@@ -93,10 +96,10 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="border border-accent/50 p-5">
               <h4 className="flex items-center gap-2 font-headline uppercase tracking-[0.2em] text-[10px] text-accent mb-3">
-                <Leaf className="h-3.5 w-3.5" /> Our Promise
+                <Leaf className="h-3.5 w-3.5" /> My Promise
               </h4>
               <p className="text-xs leading-relaxed text-primary-foreground/70">
-                Every piece is hand-selected from independent makers, with natural materials and sustainable sourcing at our core.
+                I am strong, sadistic, dominant, humiliating and punishing. I will ask you your boundaries, I will respect them, and then I will push them.
               </p>
             </div>
           </div>
