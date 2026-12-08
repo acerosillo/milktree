@@ -5,7 +5,7 @@ export const IMAGE_BASE_URL = 'https://acerosillo.com/madam';
 
 export const ALBUMS = {
   personal: { label: 'Personal', count: 2 },
-  photoshoot: { label: 'Photoshoot', count: 2 },
+  photoshoot: { label: 'Photoshoot', count: 4 },
   dungeon: { label: 'Dungeon', count: 16 },
 } as const;
 
