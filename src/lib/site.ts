@@ -3,6 +3,7 @@ import { PERSONAL_IMAGES, PHOTOSHOOT_IMAGES, pickImage } from './images';
 // Shared contact details and opening hours used across the site.
 export const SITE = {
   name: 'Madam Esmeralda',
+  url: 'https://madamesmeralda.com',
   tagline: 'Dominatrix, companion and authentic BDSM power dynamics.',
   email: 'hello@madamesmeralda.com',
   phone: '+44 (0) 20 7946 0123',
