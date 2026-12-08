@@ -179,9 +179,9 @@ export default function RatesPage() {
               variant="outline"
               className="rounded-none border-accent font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-7"
             >
-              <a href="https://madamesmeralda.com/equipment-list/" target="_blank" rel="noopener noreferrer">
+              <Link href="/equipment-list">
                 View Full Equipment List
-              </a>
+              </Link>
             </Button>
           </div>
 
@@ -315,9 +315,9 @@ export default function RatesPage() {
                 asChild
                 className="rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.18em] text-[11px] h-12 px-7"
               >
-                <a href="https://madamesmeralda.com/price-list/" target="_blank" rel="noopener noreferrer">
+                <Link href="/price-list">
                   View Full Price List
-                </a>
+                </Link>
               </Button>
             </div>
           </section>

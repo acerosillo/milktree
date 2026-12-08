@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Leaf, Gem, Heart, MessageCircle, Instagram } from 'lucide-react';
+import { OnlyFansIcon } from '@/components/icons';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -31,7 +32,7 @@ export function Navbar() {
           <div className="hidden md:block w-40" />
           <div className="hidden md:flex items-center justify-end gap-6 md:gap-10 normal-case tracking-normal text-[11px]">
             <a href={SITE.onlyFansUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-accent transition-colors">
-              <MessageCircle className="h-3.5 w-3.5" /> Only Fans
+              <OnlyFansIcon className="h-3.5 w-3.5" /> OnlyFans
             </a>
             <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-accent transition-colors">
               <MessageCircle className="h-3.5 w-3.5" /> WhatsApp

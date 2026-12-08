@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Instagram, Mail, MapPin, MessageCircle, Leaf } from 'lucide-react';
+import { OnlyFansIcon } from '@/components/icons';
 import { Logo } from '@/components/logo';
 import { SITE } from '@/lib/site';
 
@@ -7,8 +8,10 @@ const QUICK_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/#videos', label: 'Videos' },
-  { href: '/#services', label: 'Services' },
-  { href: '/rates', label: 'Rates' },
+  { href: '/rates', label: 'Sessions' },
+  { href: '/price-list', label: 'Price List' },
+  { href: '/equipment-list', label: 'Equipment List' },
+  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -31,8 +34,8 @@ export function Footer() {
               {SITE.tagline}
             </p>
             <div className="flex gap-3">
-              <a href={SITE.onlyFansUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="h-8 w-8 rounded-full border border-accent/50 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
-                <MessageCircle className="h-3.5 w-3.5" />
+              <a href={SITE.onlyFansUrl} target="_blank" rel="noopener noreferrer" aria-label="OnlyFans" className="h-8 w-8 rounded-full border border-accent/50 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
+                <OnlyFansIcon className="h-3.5 w-3.5" />
               </a>
               <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="h-8 w-8 rounded-full border border-accent/50 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
                 <MessageCircle className="h-3.5 w-3.5" />
@@ -69,7 +72,7 @@ export function Footer() {
             <ul className="flex flex-col gap-3 text-xs text-primary-foreground/70">
               <li>
                 <a href={SITE.onlyFansUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent transition-colors">
-                  <MessageCircle className="h-4 w-4 text-accent" /> Only Fans
+                  <OnlyFansIcon className="h-4 w-4 text-accent" /> OnlyFans
                 </a>
               </li>
               <li>
