@@ -14,6 +14,7 @@ export type OfferingCard = {
 };
 
 // Update prices here as needed (e.g. replace 'Preferential Rate' or 'Upon Application' with exact £ amounts).
+
 export const DUNGEON_RATES: RateItem[] = [
   {
     duration: '1 Hour',
@@ -23,24 +24,43 @@ export const DUNGEON_RATES: RateItem[] = [
     featured: true,
   },
   {
-    duration: '90 Minutes',
-    subtitle: 'Extended Dungeon Session',
-    price: 'Preferential Rate',
-    note: 'Unhurried pacing with time for deeper power exchange, scene building and aftercare.',
+    duration: '1 Hour + Dinner',
+    subtitle: 'Session & Social Time',
+    price: '£650',
+    note: 'Private dungeon session followed by dinner and relaxed social time.',
   },
   {
     duration: '2 Hours',
-    subtitle: 'Immersive Session',
-    price: 'Preferential Rate',
-    note: 'Ideal for elaborate roleplay, bondage, psychological play and multi-activity sessions.',
+    subtitle: 'Extended Dungeon Session',
+    price: '£700',
+    note: 'An extended session with time for immersive experiences, scene building and aftercare.',
   },
   {
-    duration: '3+ Hours',
-    subtitle: 'Long-Form & Training',
-    price: 'Preferential Rate',
-    note: 'Bespoke extended training, intensive servitude or combined dinner and session bookings.',
+    duration: '3 Hours',
+    subtitle: 'Immersive Session',
+    price: '£1,000',
+    note: 'A longer booking with additional time for elaborate roleplay and bespoke experiences.',
+  },
+  {
+    duration: '8 Hours',
+    subtitle: 'Extended Experience',
+    price: '£2,000',
+    note: 'An extended booking including dedicated social time.',
+  },
+  {
+    duration: '24 Hours',
+    subtitle: 'Overnight Experience',
+    price: '£3,000',
+    note: 'A 24-hour booking with caged sleeping at the private dungeon or accommodation at a 5-star hotel.',
   },
 ];
+
+export const LAST_MINUTE_SURCHARGE = {
+  label: 'Last-Minute Bookings',
+  price: '£150',
+  note: 'Last-minute sessions are available subject to availability, with an additional £150 surcharge.',
+};
+
 
 export const BESPOKE_OFFERINGS: OfferingCard[] = [
   {
