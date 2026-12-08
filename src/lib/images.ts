@@ -34,7 +34,7 @@ export const DUNGEON_IMAGES = albumImages('dungeon');
 export const GALLERY_IMAGES: GalleryImage[] = [...PHOTOSHOOT_IMAGES, ...PERSONAL_IMAGES, ...DUNGEON_IMAGES];
 
 export const GALLERY_CATEGORIES: { id: Album | 'all'; label: string }[] = [
-  { id: 'all', label: 'All Photos' },
+  { id: 'all', label: 'All' },
   ...(Object.keys(ALBUMS) as Album[]).map((id) => ({ id, label: ALBUMS[id].label })),
 ];
 
