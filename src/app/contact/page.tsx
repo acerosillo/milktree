@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Gift } from 'lucide-react';
 import { SITE } from '@/lib/site';
 
 export default function ContactPage() {
@@ -50,20 +50,7 @@ export default function ContactPage() {
               </div>
 
 
-              <div className="space-y-6">
-                <h3 className="font-headline text-sm uppercase tracking-widest border-b pb-2">My Wislist</h3>
-                <div className="space-y-4 font-body italic text-foreground/80">
 
-                  <div className="items-center gap-4">
-                    <p>I must say, building my dungeon and growing my equipment list is very stimulating. <br /><br /></p>
-
-                    <p>Gifting me is a wise way to get in to my head and you will reap the rewards – if you spoil me, I spoil you. <br /><br /></p>
-
-                    <p>Have a gander of my throne <a href="https://throne.com/madamesmeralda" target='_blank' rel="noopener noreferrer">wishlist</a>, you can choose something to customise our pleasure.<br /><br /></p>
-                  </div>
-
-                </div>
-              </div>
 
 
               {/* <div className="space-y-6">
@@ -81,8 +68,8 @@ export default function ContactPage() {
               </div> */}
             </div>
 
-            <div className="bg-card/50 p-8 rounded-sm">
-              <form className="space-y-6">
+            <div className="bg-card/50 rounded-sm">
+              {/* <form className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="name" className="text-[10px] uppercase tracking-widest">Your Name</Label>
                   <Input id="name" className="rounded-none bg-transparent" />
@@ -102,7 +89,30 @@ export default function ContactPage() {
                 <Button className="w-full rounded-none bg-accent hover:bg-accent/90 text-accent-foreground font-headline uppercase tracking-[0.2em] py-6">
                   Send Message
                 </Button>
-              </form>
+              </form> */}
+
+              <div className="space-y-6">
+                <h3 className="font-headline text-sm uppercase tracking-widest border-b pb-2">My Wislist</h3>
+                <div className="space-y-4 font-body italic text-foreground/80">
+
+                  <div className="items-center gap-4">
+                    <p>I must say, building my dungeon and growing my equipment list is very stimulating. <br /><br /></p>
+
+                    <p>Gifting me is a wise way to get in to my head and you will reap the rewards – if you spoil me, I spoil you. <br /><br /></p>
+
+                    <p>Have a gander of my <a
+                      href="https://throne.com/madamesmeralda"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 shrink-0 text-[11px] font-headline uppercase tracking-[0.18em] text-accent hover:underline underline-offset-4"
+                    >
+                      <Gift className="h-3.5 w-3.5" /> Throne Wishlist
+                    </a>, you can choose something to customise our pleasure.<br /><br /></p>
+                  </div>
+
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
